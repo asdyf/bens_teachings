@@ -1,40 +1,32 @@
- // Copyright (c) FIRST and other WPILib contributors.
+// Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
 package frc.robot.subsystems;
+
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Indexer extends SubsystemBase {
   /** Creates a new Indexer. */
 
-  SparkMax indexermotor = new sparkmax();
-  
-  
-  
-  
-  
-  
-  
-  public Indexer() {} //constructer is this line
+  SparkMax indexermotor = new SparkMax(1, MotorType.kBrushless);
 
+  public Indexer() {
+  } // constructer is this line
 
-
-  public void spin(){
-
-
-
-
-
-
+  public void spin(double speed) {
+    indexermotor.set speed;
 
   }
 
+  public void spin() {
 
+    indexermotor.set(0);
 
-
-
+  }
 
   @Override
   public void periodic() {
