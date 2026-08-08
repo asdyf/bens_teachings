@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 
@@ -55,7 +57,7 @@ public final class Constants {
 
   }
 
-  public static class CANIDconstants {
+  public static class CANIDConstants {
     public static final int FRONTLEFTDRIVE = 1;
     public static final int FRONTLEFTTURN = 2;
     public static final int BACKLEFTDRIVE = 3;
@@ -78,6 +80,19 @@ public final class Constants {
     public static final int RIGHTSHOOTER = 31;
     public static final int INDEXER = 32;
 
+  }
+
+  public static class Poseconstants {
+
+    public static final Pose2d REDHUB = new Pose2d(12.155394, 4.0345360, new Rotation2d(0));
+    public static final Pose2d BLUEHUB = new Pose2d(4.625594, 4.034536, new Rotation2d(0));
+    public static final Pose2d REDLEFTFEED = new Pose2d(12.0, 2.0, new Rotation2d(0));
+    public static final Pose2d REDRIGHTFEED = new Pose2d(12.0, 6.0, new Rotation2d(0));
+    public static final Pose2d BLUELEFTFEED = new Pose2d(2.0, 6.0, new Rotation2d(0));
+    public static final Pose2d BLUERIGHTFEED = new Pose2d(2.0, 2.0, new Rotation2d(0));
+  
+  
+  
   }
 
 }

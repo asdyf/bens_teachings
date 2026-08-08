@@ -12,14 +12,14 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.wpilibj.motorcontrol.Talon;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class flywheel extends SubsystemBase {
+public class Flywheel extends SubsystemBase {
   /** Creates a new flywheel. */
 
   TalonFX left = new TalonFX(2);
   TalonFX right = new TalonFX(2);
   private double setpoint;
 
-  public flywheel() {
+  public Flywheel() {
   }
 
   public void flywheels (double speed){

@@ -18,7 +18,7 @@ public class Indexer extends SubsystemBase {
   } // constructer is this line
 
   public void spin(double speed) {
-    indexermotor.set speed;
+    indexermotor.set (speed);
 
   }
 

@@ -4,11 +4,19 @@
 
 package frc.robot;
 
+import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
+
 import com.fasterxml.jackson.databind.ext.SqlBlobSerializer;
 import com.pathplanner.lib.path.IdealStartingState;
 
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.subsystems.flywheel;
+import frc.robot.subsystems.Drivetrain;
+import frc.robot.subsystems.Flywheel;
+import frc.robot.subsystems.Indexer;
+import frc.robot.subsystems.wheels;
+import frc.robot.subsystems.wrist;
 
 public class superstructure extends SubsystemBase {
   /** Creates a new superstructure. */
@@ -16,8 +24,8 @@ public class superstructure extends SubsystemBase {
   Indexer indexer = new Indexer();
   wheels wheels = new wheels();
   wrist wrist = new wrist();
-  flywheel flywheel = new flywheel();
-  DriveTrain DriveTrain = new DriveTrain();
+  Flywheel flywheel = new Flywheel();
+  Drivetrain driveTrain = new Drivetrain();
 
   public enum states {
     SHOOT,
@@ -44,15 +52,15 @@ public class superstructure extends SubsystemBase {
         break;
       case REV_SCORE:
       case REV_FEED:
-        flywheel.setTargetRPM(3600);
+        flywheel.setTargetRPM(333);
         break;
       case IDLE:
-        flywheel.setTargetRPM(0);
+        flywheel.setTargetRPM(333);
         wheels.spin(0);
         break;
       case FEED:
       case SHOOT:
-        flywheel.setTargetRPM(3600);
+        flywheel.setTargetRPM(333);
         break;
       case PATH_FOLLOW:
         wrist.setSetpoint(90);
@@ -67,14 +75,14 @@ public class superstructure extends SubsystemBase {
         break;
       case REV_FEED:
       case REV_SCORE:
-        flywheel.setTargetRPM(3600);
+        flywheel.setTargetRPM(333);
         break;
       case INATKE:
         wheels.spin(1);
         break;
       case SHOOT:
       case FEED:
-        flywheel.setTargetRPM(3600);
+        flywheel.setTargetRPM(333);
         indexer.spin(1);
         break;
 
@@ -114,4 +122,19 @@ public class superstructure extends SubsystemBase {
     // This method will be called once per scheduler run
 
   }
+
+  private double distanceFromPosel(Pose2d target){
+    return driveTrain.getPose().getTranslation().getDistance(target.getTranslation());
+
+
+
+
+
+
+  }
+
+
+
+
+
 }

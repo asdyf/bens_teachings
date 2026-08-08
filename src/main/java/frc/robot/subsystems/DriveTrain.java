@@ -4,7 +4,6 @@
 
 package frc.robot.subsystems;
 
-
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 
@@ -17,7 +16,6 @@ import com.pathplanner.lib.path.PathConstraints;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.studica.frc.AHRS;
 import com.studica.frc.AHRS.NavXComType;
-
 
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
@@ -47,162 +45,138 @@ public class Drivetrain extends SubsystemBase {
   public SwerveDriveOdometry swerveOdometry;
   public SwerveModule[] swerveMods;
   public AHRS gyro;
-  public SwerveDrivePoseEstimator poseEstimate = new SwerveDrivePoseEstimator(SwerveConstants.swerveKinematics, getGyroYaw(), getModulePositions(), getPose());
-  
+  public SwerveDrivePoseEstimator poseEstimate = new SwerveDrivePoseEstimator(SwerveConstants.swerveKinematics,
+      getGyroYaw(), getModulePositions(), getPose());
 
   public Drivetrain() {
 
     gyro = new AHRS(NavXComType.kMXP_SPI);
     gyro.reset();
-   
 
-   
-
-    swerveMods = new SwerveModule[]{
-      new SwerveModule(CANIDConstants.frontLeftDrive, CANIDConstants.frontLeftTurn, CANIDConstants.frontLeftCanCoder, Rotation2d.fromDegrees(191.95308)),
-      new SwerveModule(CANIDConstants.backLeftDrive, CANIDConstants.backLeftTurn, CANIDConstants.backLeftCanCoder, Rotation2d.fromDegrees(131.83596)),
-      new SwerveModule(CANIDConstants.frontRightDrive, CANIDConstants.frontRightTurn, CANIDConstants.frontRightCanCoder, Rotation2d.fromDegrees(97.82244)),
-      new SwerveModule(CANIDConstants.backRightDrive, CANIDConstants.backRightTurn, CANIDConstants.backRightCancoder, Rotation2d.fromDegrees(23.46696))
+    swerveMods = new SwerveModule[] {
+        new SwerveModule(CANIDConstants.FRONTLEFTDRIVE, CANIDConstants.FRONTLEFTTURN, CANIDConstants.FRONTLEFTCANCODER,
+            Rotation2d.fromDegrees(191.95308)),
+        new SwerveModule(CANIDConstants.BACKLEFTDRIVE, CANIDConstants.BACKLEFTTURN, CANIDConstants.BACKLEFTCANCODER,
+            Rotation2d.fromDegrees(131.83596)),
+        new SwerveModule(CANIDConstants.FRONTRIGHTDRIVE, CANIDConstants.FRONTRIGHTTURN,
+            CANIDConstants.FRONTRIGHTCANCODER, Rotation2d.fromDegrees(97.82244)),
+        new SwerveModule(CANIDConstants.BACKRIGHTDRIVE, CANIDConstants.BACKRIGHTTURN, CANIDConstants.BACKRIGHTCANCODER,
+            Rotation2d.fromDegrees(23.46696))
     };
 
     swerveOdometry = new SwerveDriveOdometry(SwerveConstants.swerveKinematics, getGyroYaw(), getModulePositions());
   }
 
-  
-  public void drive(Translation2d translation, double rotation, boolean fieldRelative, boolean isOpenLoop){
-    SwerveModuleState[] swerveModuleStates = 
-      SwerveConstants.swerveKinematics.toSwerveModuleStates(
+  public void drive(Translation2d translation, double rotation, boolean fieldRelative, boolean isOpenLoop) {
+    SwerveModuleState[] swerveModuleStates = SwerveConstants.swerveKinematics.toSwerveModuleStates(
         fieldRelative ? ChassisSpeeds.fromFieldRelativeSpeeds(
-          translation.getX(), 
-          translation.getY(),
-          rotation,
-          getHeading()
-          ) 
-          : new ChassisSpeeds(
             translation.getX(),
             translation.getY(),
-            rotation)
-          );
+            rotation,
+            getHeading())
+            : new ChassisSpeeds(
+                translation.getX(),
+                translation.getY(),
+                rotation));
     SwerveDriveKinematics.desaturateWheelSpeeds(swerveModuleStates, 4.5);
 
-      
-      setModuleStates(swerveModuleStates);
-      
+    setModuleStates(swerveModuleStates);
+
   }
 
-
-  public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative, boolean isOpenLoop){
-    SwerveModuleState[] swerveModuleStates = 
-      SwerveConstants.swerveKinematics.toSwerveModuleStates(
+  public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative, boolean isOpenLoop) {
+    SwerveModuleState[] swerveModuleStates = SwerveConstants.swerveKinematics.toSwerveModuleStates(
         new ChassisSpeeds(
-          ySpeed,
-          xSpeed,
-          rot
-        )
-      );
+            ySpeed,
+            xSpeed,
+            rot));
 
-      SwerveDriveKinematics.desaturateWheelSpeeds(swerveModuleStates, 4.5);
+    SwerveDriveKinematics.desaturateWheelSpeeds(swerveModuleStates, 4.5);
 
-      
-      setModuleStates(swerveModuleStates);
-      }
+    setModuleStates(swerveModuleStates);
+  }
 
-  
-
-  public void drive(ChassisSpeeds speeds){
-    SwerveModuleState[] states = 
-      SwerveConstants.swerveKinematics.toSwerveModuleStates(speeds);
+  public void drive(ChassisSpeeds speeds) {
+    SwerveModuleState[] states = SwerveConstants.swerveKinematics.toSwerveModuleStates(speeds);
     SwerveDriveKinematics.desaturateWheelSpeeds(states, 4.5);
     setModuleStates(states);
   }
 
-  public void setModuleStates(SwerveModuleState[] desiredStates){
+  public void setModuleStates(SwerveModuleState[] desiredStates) {
     SwerveDriveKinematics.desaturateWheelSpeeds(desiredStates, 4.5);
     int i = 0;
-    for(SwerveModule mod : swerveMods){
-     
+    for (SwerveModule mod : swerveMods) {
+
       mod.setDesiredState(desiredStates[i], false);
-       i++;
+      i++;
     }
   }
 
-
-  public SwerveModuleState[] getModuleStates(){
+  public SwerveModuleState[] getModuleStates() {
     SwerveModuleState[] states = new SwerveModuleState[4];
 
-    
     int i = 0;
-    for(SwerveModule mod : swerveMods){
-    
+    for (SwerveModule mod : swerveMods) {
+
       states[i] = mod.getState();
-        i++;
+      i++;
     }
-    
+
     return states;
   }
 
-
-  public SwerveModulePosition[] getModulePositions(){
+  public SwerveModulePosition[] getModulePositions() {
     SwerveModulePosition[] positions = new SwerveModulePosition[4];
 
-    
     int i = 0;
-    for(SwerveModule mod : swerveMods){
-      
+    for (SwerveModule mod : swerveMods) {
+
       positions[i] = mod.getPosition();
       i++;
     }
-    
 
     return positions;
   }
 
-
-  public Pose2d getPose(){
+  public Pose2d getPose() {
     return poseEstimate.getEstimatedPosition();
   }
 
-
-  public void setPose(Pose2d pose){
+  public void setPose(Pose2d pose) {
     swerveOdometry.resetPosition(getGyroYaw(), getModulePositions(), pose);
   }
 
-
-  public Rotation2d getHeading(){
+  public Rotation2d getHeading() {
     return getPose().getRotation();
   }
 
-
-  public void setHeading(Rotation2d heading){
+  public void setHeading(Rotation2d heading) {
     swerveOdometry.resetPosition(getGyroYaw(), getModulePositions(), new Pose2d(getPose().getTranslation(), heading));
   }
 
-
-  public void zeroHeading(){
-    swerveOdometry.resetPosition(getGyroYaw(), getModulePositions(), new Pose2d(getPose().getTranslation(), new Rotation2d()));
+  public void zeroHeading() {
+    swerveOdometry.resetPosition(getGyroYaw(), getModulePositions(),
+        new Pose2d(getPose().getTranslation(), new Rotation2d()));
   }
 
-
-  public Rotation2d getGyroYaw(){
+  public Rotation2d getGyroYaw() {
     return Rotation2d.fromDegrees(gyro.getAngle());
   }
 
-  public ChassisSpeeds getRobotRelativeSpeeds(){
+  public ChassisSpeeds getRobotRelativeSpeeds() {
     return SwerveConstants.swerveKinematics.toChassisSpeeds(getModuleStates());
   }
 
-
-  public void resetModulesToAbsolute(){
-    for(SwerveModule mod :swerveMods){ 
+  public void resetModulesToAbsolute() {
+    for (SwerveModule mod : swerveMods) {
       mod.resetToAbsolute();
-    }  
+    }
   }
 
   @Override
   public void periodic() {
     poseEstimate.update(getGyroYaw(), getModulePositions());
   }
-
 
   @Override
   public void initSendable(SendableBuilder builder) {
